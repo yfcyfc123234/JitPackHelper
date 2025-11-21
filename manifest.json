@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "JitPack查询工具",
+  "version": "1.0",
+  "description": "在GitHub/GitPack页面上通过右键菜单快速查询JitPack信息的浏览器插件",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://github.com/*",
+    "*://jitpack.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "JitPack查询工具",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://github.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "minimum_chrome_version": "88"
+}

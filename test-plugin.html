@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JitPack插件测试页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #4facfe;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #333;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #4facfe;
+        }
+        
+        .url-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .url-list li {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+            transition: transform 0.2s;
+        }
+        
+        .url-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .url-list a {
+            color: #4facfe;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .url-list a:hover {
+            text-decoration: underline;
+        }
+        
+        .url-list .format {
+            font-size: 12px;
+            color: #6c757d;
+            font-family: 'Courier New', monospace;
+            margin-top: 5px;
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .instructions h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #ffeaa7;
+            margin: 20px 0;
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #4facfe;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3a9cec;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JitPack插件测试页面</h1>
+        <
+        <div class="instructions">
+            <h3>测试说明</h3>
+            <ol>
+                <li>请先在浏览器中安装插件（加载解压的扩展程序）</li>
+                <li>在以下任意链接上点击鼠标右键，选择"使用JitPack查询"</li>
+                <li>系统应该会打开新标签页，自动填充仓库信息并显示构建结果</li>
+                <li>也可以点击页面上的测试按钮进行快速测试</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h2>GitHub仓库链接测试</h2>
+            <ul class="url-list">
+                <li>
+                    <a href="https://github.com/tensorflow/tensorflow">TensorFlow - 机器学习框架</a>
+                    <div class="format">格式: 标准GitHub URL</div>
+                </li>
+                <li>
+                    <a href="https://github.com/spring-projects/spring-boot/tree/v3.2.0">Spring Boot v3.2.0 - Java框架</a>
+                    <div class="format">格式: 带标签/分支的URL</div>
+                </li>
+                <li>
+                    <a href="https://github.com/microsoft/vscode.git">Visual Studio Code - 代码编辑器</a>
+                    <div class="format">格式: 带.git后缀的URL</div>
+                </li>
+                <li>
+                    <a href="https://github.com/google/guava/blob/master/guava/src/com/google/common/base/Objects.java">Guava Objects类 - Java工具库</a>
+                    <div class="format">格式: 指向具体文件的URL</div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>JitPack包链接测试</h2>
+            <ul class="url-list">
+                <li>
+                    <a href="https://jitpack.io/#/com.github.tensorflow/tensorflow">TensorFlow 在 JitPack 上的页面</a>
+                    <div class="format">格式: jitpack.io/#/groupId/artifactId</div>
+                </li>
+                <li>
+                    <a href="https://jitpack.io/com/github/google/guava/guava">Guava 在 JitPack 上的页面</a>
+                    <div class="format">格式: jitpack.io/groupId/artifactId</div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>直接测试按钮</h2>
+            <p>点击以下按钮可以直接测试插件功能：</p>
+            <div class="test-controls">
+                <button class="btn btn-primary" onclick="testWithParams('tensorflow', 'tensorflow')">测试 TensorFlow 仓库</button>
+                <button class="btn btn-primary" onclick="testWithParams('spring-projects', 'spring-boot')">测试 Spring Boot 仓库</button>
+                <button class="btn btn-secondary" onclick="testWithoutParams()">测试无参数跳转</button>
+            </div>
+        </div>
+        
+        <div class="note">
+            <h4>注意事项</h4>
+            <ul>
+                <li>测试前请确保PHP服务器已启动并且可以访问本地文件</li>
+                <li>如果右键菜单没有显示，请尝试重新加载插件或刷新页面</li>
+                <li>测试按钮只是模拟插件的URL生成功能，不会触发右键菜单</li>
+            </ul>
+        </div>
+    </div>
+    <
+    <script>
+        // 测试带参数的跳转
+        function testWithParams(username, repo) {
+            const baseUrl = 'http://localhost/jitpack-query.php';
+            const params = new URLSearchParams({
+                type: 'github',
+                username: username,
+                repo: repo,
+                groupId: `com.github.${username}`,
+                artifactId: repo
+            });
+            
+            const url = `${baseUrl}?${params.toString()}`;
+            console.log('测试URL:', url);
+            alert(`即将跳转到:\n${url}\n\n注意：此按钮仅用于测试URL生成，实际使用请右键点击链接。`);
+            // window.open(url, '_blank');
+        }
+        
+        // 测试无参数的跳转
+        function testWithoutParams() {
+            const url = 'http://localhost/jitpack-query.php';
+            console.log('测试无参数URL:', url);
+            alert(`即将跳转到:\n${url}\n\n这将打开一个空的查询页面。`);
+            // window.open(url, '_blank');
+        }
+        
+        // 动态修改页面URL，用于测试插件的URL检测
+        function simulateUrlChange(url) {
+            console.log('模拟URL变化:', url);
+            alert(`此功能需要在浏览器控制台执行:\n\nhistory.pushState(null, null, "${url}");`);
+        }
+    </script>
+</body>
+</html>
